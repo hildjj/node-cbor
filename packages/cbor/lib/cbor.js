@@ -8,6 +8,7 @@ const Simple = require('./simple');
 const Tagged = require('./tagged');
 const Map = require('./map');
 const SharedValueEncoder = require('./sharedValueEncoder');
+const {readAll} = require('./utils');
 
 module.exports = {
   Commented,
@@ -101,6 +102,9 @@ module.exports = {
     buffer: true,
     name: 'cbor',
   },
+
+  /** Internal utility function for testing. */
+  readAll,
 
   /**
    * Reset everything that we can predict a plugin might have altered in good

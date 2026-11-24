@@ -4,11 +4,9 @@ const cbor_src = process.env.CBOR_PACKAGE || '../';
 const cbor = require(cbor_src);
 const test = require('ava');
 const pEvent = require('p-event');
-const util = require('util');
 const cases = require('./cases');
 const streams = require('./streams');
 const BinaryParseStream = require('../vendor/binary-parse-stream');
-const pdecodeFirst = util.promisify(cbor.decodeFirst);
 // Use mangled versions
 const Buffer = cbor.encode(0).constructor;
 const NoFilter = new cbor.Commented().all.constructor;
@@ -152,13 +150,13 @@ test('add_tag', async t => {
 });
 
 test('parse_tag', async t => {
-  const vals = await pdecodeFirst('d87f01', 'hex');
+  const vals = await cbor.decodeFirst('d87f01', 'hex');
   t.deepEqual(vals, new cbor.Tagged(127, 1));
 });
 
 test('error', async t => {
-  await t.throwsAsync(() => pdecodeFirst('d87f01c001', 'hex'));
-  await t.throwsAsync(() => pdecodeFirst('', {required: true}));
+  await t.throwsAsync(() => cbor.decodeFirst('d87f01c001', 'hex'));
+  await t.throwsAsync(() => cbor.decodeFirst('', {required: true}));
 });
 
 test('stream', async t => {

@@ -2,15 +2,9 @@
 'use strict';
 const cbor = require(process.env.CBOR_PACKAGE || '../');
 const test = require('ava');
-const util = require('util');
-const fs = require('fs');
+const fs = require('fs/promises');
 const path = require('path');
 const Buffer = cbor.encode(0).constructor;
-const readFile = util.promisify ?
-  util.promisify(fs.readFile) :
-  (...args) => new Promise((resolve, reject) => {
-    fs.readFile(...args, (er, res) => (er ? reject(er) : resolve(res)));
-  });
 
 let vectors = null;
 let failures = null;
@@ -23,7 +17,7 @@ test.before(async t => {
   );
   const appendix_a = path.join(vectorDir, 'appendix_a.json');
   try {
-    vecStr = await readFile(appendix_a, {encoding: 'utf8'});
+    vecStr = await fs.readFile(appendix_a, {encoding: 'utf8'});
   } catch (ignored) {
     t.fail(`"${appendix_a}" not found.
 use command \`git submodule update --init\` to load test-vectors`);
@@ -61,7 +55,7 @@ use command \`git submodule update --init\` to load test-vectors`);
   let failStr = null;
   const fail = path.join(vectorDir, 'fail.json');
   try {
-    failStr = await readFile(fail, {encoding: 'utf8'});
+    failStr = await fs.readFile(fail, {encoding: 'utf8'});
   } catch (ignored) {
     t.fail(`"${fail}" not found.
 use command \`git submodule update --init\` to load test-vectors`);
