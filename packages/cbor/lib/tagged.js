@@ -53,7 +53,7 @@ function swapEndian(ab, size, byteOffset, byteLength) {
   }[size];
 
   const end = byteOffset + byteLength;
-  for (let offset = byteOffset; offset < end; offset += size) {
+  for (let offset = byteOffset; offset + size <= end; offset += size) {
     setter.call(dv, offset, getter.call(dv, offset, true));
   }
 }

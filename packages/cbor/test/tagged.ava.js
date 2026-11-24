@@ -137,6 +137,16 @@ test('Typed Arrays', t => {
 
   tag = new cbor.Tagged(73, Buffer.from('000100020003', 'hex'));
   t.deepEqual(toTypedArray(tag.value, tag), new Int16Array([1, 2, 3]));
+
+  // Bad lengths
+  tag = new cbor.Tagged(65, Buffer.from('01', 'hex'));
+  t.throws(() => toTypedArray(tag.value, tag), {message: 'byte length of Uint16Array should be a multiple of 2'});
+
+  tag = new cbor.Tagged(66, Buffer.from('01', 'hex'));
+  t.throws(() => toTypedArray(tag.value, tag), {message: 'byte length of Uint32Array should be a multiple of 4'});
+
+  tag = new cbor.Tagged(67, Buffer.from('01', 'hex'));
+  t.throws(() => toTypedArray(tag.value, tag), {message: 'byte length of BigUint64Array should be a multiple of 8'});
 });
 
 test('null converter', t => {
