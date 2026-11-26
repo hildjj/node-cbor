@@ -137,11 +137,15 @@ test('canonical', t => {
   const bs = new NoFilter();
   enc.pipe(bs);
   enc.write(cases.goodMap);
-  t.is(cbor.readAll(bs).toString('hex'),
-    'ad0063626172613063666f6f616101616201626161026262620263616161036362626203806b656d7074792061727261798101656172726179a069656d707479206f626aa1613102636f626af6646e756c6c');
+  t.is(
+    cbor.readAll(bs).toString('hex'),
+    'ad0063626172613063666f6f616101616201626161026262620263616161036362626203806b656d7074792061727261798101656172726179a069656d707479206f626aa1613102636f626af6646e756c6c'
+  );
   enc.write({aa: 2, b: 1});
-  t.is(cbor.readAll(bs).toString('hex'),
-    'a261620162616102');
+  t.is(
+    cbor.readAll(bs).toString('hex'),
+    'a261620162616102'
+  );
 });
 
 test('canonical numbers', t => {
@@ -343,8 +347,10 @@ test('encoding "undefined"', t => {
 });
 
 test('URL', t => {
-  t.is(cbor.encodeOne(new URL('https://example.net')).toString('hex'),
-    'd8207468747470733a2f2f6578616d706c652e6e65742f');
+  t.is(
+    cbor.encodeOne(new URL('https://example.net')).toString('hex'),
+    'd8207468747470733a2f2f6578616d706c652e6e65742f'
+  );
 });
 
 test('big', async t => {

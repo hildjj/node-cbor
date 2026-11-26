@@ -13,7 +13,11 @@ test.before(async t => {
   // Read tests in.  Edit them to make the big integers come out correctly.
   let vecStr = null;
   const vectorDir = path.resolve(
-    __dirname, '..', '..', '..', 'test-vectors'
+    __dirname,
+    '..',
+    '..',
+    '..',
+    'test-vectors'
   );
   const appendix_a = path.join(vectorDir, 'appendix_a.json');
   try {

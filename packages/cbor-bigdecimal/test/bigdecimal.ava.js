@@ -25,19 +25,25 @@ test('encode', t => {
   enc(t, 0, 'c24100');
   enc(t, 1, 'c24101');
   enc(t, -1, 'c34100');
-  enc(t,
+  enc(
+    t,
     new BigNumber(Number.MAX_SAFE_INTEGER).pow(2),
-    'c24e03ffffffffffffc0000000000001');
+    'c24e03ffffffffffffc0000000000001'
+  );
   enc(t, 10.1, 'c482201865');
   enc(t, 100.1, 'c482201903e9');
   enc(t, 0.1, 'c4822001');
   enc(t, -0.1, 'c4822020');
-  enc(t,
+  enc(
+    t,
     new BigNumber(Math.PI).pow(3),
-    'c482382cc254056e5e99b1be81b6eefa3964490ac18c69399361');
-  enc(t,
+    'c482382cc254056e5e99b1be81b6eefa3964490ac18c69399361'
+  );
+  enc(
+    t,
     new BigNumber('18446744073709551615.1'),
-    'c48220c24909fffffffffffffff7');
+    'c48220c24909fffffffffffffff7'
+  );
 });
 
 test('failures', t => {

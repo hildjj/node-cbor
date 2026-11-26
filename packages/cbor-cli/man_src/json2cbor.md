@@ -4,7 +4,7 @@ json2cbor(1) -- convert JSON formatted text to CBOR
 SYNOPSIS
 --------
 
-```
+```bash
 json2cbor test.json > test.cbor
 ```
 

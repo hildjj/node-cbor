@@ -4,7 +4,7 @@ cbor2comment(1) -- convert CBOR wire protocol to commented version
 SYNOPSIS
 --------
 
-```
+```bash
 cbor2comment test.cbor > test.txt
 ```
 

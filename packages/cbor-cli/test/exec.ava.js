@@ -144,8 +144,10 @@ test('cbor', async t => {
   // I might leave this in for a while to ensure that we're running the cbor
   // version I think we should be in CI.
   console.log('cli VERSION:', buf);
-  t.regex(buf,
-    /^cbor v[0-9.]*(?:#\S*)? \(javascript output from typing 0x00\)\ncbor> true\n0xf5\ncbor> $/);
+  t.regex(
+    buf,
+    /^cbor v[0-9.]*(?:#\S*)? \(javascript output from typing 0x00\)\ncbor> true\n0xf5\ncbor> $/
+  );
 
   await t.throwsAsync(() => exec(t.title, {
     args: ['-t', 'foo'],

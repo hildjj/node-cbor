@@ -137,16 +137,31 @@ test('Typed Arrays', t => {
 
   tag = new cbor.Tagged(73, Buffer.from('000100020003', 'hex'));
   t.deepEqual(toTypedArray(tag.value, tag), new Int16Array([1, 2, 3]));
+});
 
-  // Bad lengths
-  tag = new cbor.Tagged(65, Buffer.from('01', 'hex'));
-  t.throws(() => toTypedArray(tag.value, tag), {message: 'byte length of Uint16Array should be a multiple of 2'});
+test('typed arrays: bad length does not touch adjacent memory', t => {
+  // 67 is big-endian, 71 little-endian: one of them will swap on any host.
+  const tags = [65, 66, 67, 69, 70, 71, 73, 74, 75, 77, 78, 79, 81, 82, 85, 86];
+  for (const tag of tags) {
+    // Tag, bstr(1), then 8 bytes that are not part of the input.
+    const hex = `d8${tag.toString(16)}41410102030405060708`;
+    const backing = Buffer.from(hex, 'hex');
+    const res = cbor.decodeFirstSync(backing.subarray(0, 4));
+    t.is(backing.toString('hex'), hex);
+    t.regex(String(res.err), /multiple of/);
+  }
+});
 
-  tag = new cbor.Tagged(66, Buffer.from('01', 'hex'));
-  t.throws(() => toTypedArray(tag.value, tag), {message: 'byte length of Uint32Array should be a multiple of 4'});
+test('typed arrays: input is not modified for tag 65', t => {
+  const input = Buffer.from('d841420001', 'hex');
+  t.deepEqual(cbor.decodeFirstSync(input), new Uint16Array([1]));
+  t.is(input.toString('hex'), 'd841420001');
+});
 
-  tag = new cbor.Tagged(67, Buffer.from('01', 'hex'));
-  t.throws(() => toTypedArray(tag.value, tag), {message: 'byte length of BigUint64Array should be a multiple of 8'});
+test('typed arrays: input is not modified for tag 69', t => {
+  const input = Buffer.from('d845420100', 'hex');
+  t.deepEqual(cbor.decodeFirstSync(input), new Uint16Array([1]));
+  t.is(input.toString('hex'), 'd845420100');
 });
 
 test('null converter', t => {

@@ -7,7 +7,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const TOP = `file://${path.resolve(
-  __dirname, '..', '..', 'docs', 'example', 'index.html'
+  __dirname,
+  '..',
+  '..',
+  'docs',
+  'example',
+  'index.html'
 )}`;
 
 let executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;

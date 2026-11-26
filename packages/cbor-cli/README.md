@@ -6,9 +6,7 @@ Object Representation (CBOR) data format
 
 ## MOVE TO CBOR2
 
-**NOTE**
-
-All new users and most existing users of this library should move to the
+**NOTE**: All new users and most existing users of this library should move to the
 [cbor2](https://github.com/hildjj/cbor2) library.  It is where most
 maintenance and support and all new features are happening.  The easiest way
 to get this functionality on cbor2 is to use the web
@@ -27,13 +25,13 @@ required.  If you need to support an older version of Node (back to version
 6), use cbor version 5.2.x, which will get nothing but security updates from
 here on out.
 
-## Installation:
+## Installation
 
 ```bash
 $ npm install -g cbor-cli
 ```
 
-## Documentation:
+## Documentation
 
 There is a full [API](../cbor) that this library depends on.
 
@@ -43,7 +41,7 @@ From the command line:
 
 ### `cbor`
 
-```
+```txt
 $ cbor.js -h
 Usage: cbor [options]
 
@@ -60,7 +58,7 @@ output the CBOR encoding of the result in hex, after the normal result.
 
 ### `cbor2comment`
 
-```
+```txt
 $ cbor2comment -h
 Usage: cbor2comment [options] <file ...>
 
@@ -76,7 +74,7 @@ useful for understanding what each byte means.
 
 ### `cbor2diag`
 
-```
+```txt
 $ cbor2diag -h
 Usage: cbor2diag [options] <file ...>
 
@@ -93,7 +91,7 @@ on the wire than you would if you turned it all the way into javascript.
 
 ### `cbor2js`
 
-```
+```txt
 $ cbor2js -h
 Usage: cbor2js [options] <file ...>
 
@@ -111,7 +109,7 @@ information, and is easier to read than JSON.
 
 ### `cbor2json`
 
-```
+```txt
 $ cbor2json -h
 Usage: cbor2json [options] <file ...>
 
@@ -125,7 +123,7 @@ Convert the given file or hex string into [JSON](https://tools.ietf.org/html/rfc
 
 ### `js2cbor`
 
-```
+```txt
 $ js2cbor -h
 Usage: js2cbor [options] <file ...>
 
@@ -140,7 +138,7 @@ Read the input files or stdin as if it were a commonjs package
 
 ### `json2cbor`
 
-```
+```txt
 $ json2cbor -h
 Usage: json2cbor [options] <file ...>
 

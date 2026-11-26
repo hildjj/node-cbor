@@ -62,7 +62,8 @@ try {
     try {
       // eslint-disable-next-line prefer-template
       branch = '#' + child_process.execSync(
-        'git branch --show-current', {
+        'git branch --show-current',
+        {
           cwd: cborPath,
           encoding: 'utf8',
           stdio: 'pipe',
