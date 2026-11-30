@@ -42,7 +42,7 @@
     "docdash": "^2.0.2",
     "eslint": "^10.15.0",
     "eslint-plugin-ava": "^18.0.0",
-    "eslint-plugin-jsdoc": "^65.4.10",
+    "eslint-plugin-jsdoc": "^65.5.3",
     "events": "^3.3.0",
     "jsdoc": "^4.0.5",
     "nve": "^18.0.3",
@@ -53,7 +53,7 @@
     "svgo": "4.1.0",
     "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22"
   }

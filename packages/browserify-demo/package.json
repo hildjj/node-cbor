@@ -26,7 +26,7 @@
     "elliptic": "npm:@soatok/elliptic-to-noble",
     "node-inspect-extracted": "*",
     "rimraf": "^6.1.4",
-    "terser": "^5.51.2"
+    "terser": "^5.51.4"
   },
   "engines": {
     "node": ">=22"
