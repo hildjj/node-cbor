@@ -1,6 +1,6 @@
 {
   "name": "cbor-cli",
-  "version": "11.0.0",
+  "version": "11.0.1",
   "description": "Command line tools to encode and parse data in the Concise Binary Object Representation (CBOR) data format (RFC8949).",
   "repository": {
     "type": "git",
@@ -51,8 +51,8 @@
   "readmeFilename": "README.md",
   "dependencies": {
     "bignumber.js": "^11.1.5",
-    "cbor": "11.0.0",
-    "cbor-bigdecimal": "11.0.0",
+    "cbor": "11.0.1",
+    "cbor-bigdecimal": "11.0.1",
     "commander": "^15.1.0",
     "json-text-sequence": "1.0.1"
   },

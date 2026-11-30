@@ -1,6 +1,6 @@
 {
   "name": "cbor-rn-prereqs",
-  "version": "11.0.0",
+  "version": "11.0.1",
   "description": "React Native pre-requisites for cbor",
   "main": "index.js",
   "scripts": {
