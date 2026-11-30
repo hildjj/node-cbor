@@ -67,11 +67,15 @@ test('encode', t => {
     [{a: 1, b: 2}, 'map'],
   ]);
   const buf = cbor.encode(m);
-  t.is(buf.toString('hex'),
-    'a6f4f501636f6e650062686920636e6567820001656172726179a2616101616202636d6170');
+  t.is(
+    buf.toString('hex'),
+    'a6f4f501636f6e650062686920636e6567820001656172726179a2616101616202636d6170'
+  );
   const bufCanon = cbor.encodeCanonical(m);
-  t.is(bufCanon.toString('hex'),
-    'a60062686901636f6e6520636e6567820001656172726179a2616101616202636d6170f4f5');
+  t.is(
+    bufCanon.toString('hex'),
+    'a60062686901636f6e6520636e6567820001656172726179a2616101616202636d6170f4f5'
+  );
 });
 
 test('encodefail', t => {

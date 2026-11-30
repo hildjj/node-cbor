@@ -49,7 +49,9 @@ function output(buf, _typ) {
     case 'base64':
       copy.disabled = false;
       otxt.value = btoa(Array.prototype.reduce.call(
-        buf, (t, b) => t + String.fromCharCode(b), ''
+        buf,
+        (t, b) => t + String.fromCharCode(b),
+        ''
       ));
       break;
     case 'commented':

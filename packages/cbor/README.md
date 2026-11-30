@@ -4,9 +4,7 @@ Encode and parse data in the Concise Binary Object Representation (CBOR) data fo
 
 ## MOVE TO CBOR2
 
-**NOTE**
-
-All new users and most existing users of this library should move to the
+**NOTE**: All new users and most existing users of this library should move to the
 [cbor2](https://github.com/hildjj/cbor2) library.  It is where most
 maintenance and support and all new features are happening.
 
@@ -23,7 +21,7 @@ required.  If you need to support an older version of Node (back to version
 6), use cbor version 5.2.x, which will get nothing but security updates from
 here on out.
 
-## Installation:
+## Installation
 
 ```bash
 $ npm install --save cbor
@@ -35,13 +33,14 @@ If you are going to use this on the web, use [cbor-web](../cbor-web/) instead.
 If you need support for encoding and decoding BigDecimal fractions (tag 4) or
 BigFloats (tag 5), please see [cbor-bigdecimal](../cbor-bigdecimal/).
 
-## Documentation:
+## Documentation
 
 See the full API [documentation](http://hildjj.github.io/node-cbor/).
 
 For a command-line interface, see [cbor-cli](../cbor-cli/).
 
 Example:
+
 ```js
 const cbor = require('cbor');
 const assert = require('node:assert/strict');
@@ -106,7 +105,7 @@ streams.  There are a few ways to fix this:
 cbor.encodeOne(new ArrayBuffer(40000), {highWaterMark: 65535});
 ```
 
-2) use stream mode.  Catch the `data`, `finish`, and `error` events.  Make sure to call `end()` when you're done.
+1) use stream mode.  Catch the `data`, `finish`, and `error` events.  Make sure to call `end()` when you're done.
 
 ```js
 const enc = new cbor.Encoder();
@@ -117,7 +116,7 @@ enc.on('finish', () => /* Tell the consumer we are finished */ null);
 enc.end(['foo', 1, false]);
 ```
 
-3) use `encodeAsync()`, which uses the approach from approach 2 to return a memory-inefficient promise for a Buffer.
+1) use `encodeAsync()`, which uses the approach from approach 2 to return a memory-inefficient promise for a Buffer.
 
 ## Supported types
 
@@ -259,14 +258,13 @@ cbor.decodeFirstSync(input, {
 });
 ```
 
-Developers
-----------
+** Developers
 
 The tests for this package use a set of test vectors from RFC 8949 appendix A
-by importing a machine readable version of them from
-https://github.com/cbor/test-vectors. For these tests to work, you will need
+by importing a machine readable version of them from the
+[test-vectors](https://github.com/cbor/test-vectors) repository. For these tests to work, you will need
 to use the command `git submodule update --init` after cloning or pulling this
-code.   See https://gist.github.com/gitaarik/8735255#file-git_submodules-md
+code.   See the [git docs](https://gist.github.com/gitaarik/8735255#file-git_submodules-md)
 for more information.
 
 Get a list of build steps with `npm run`.  I use `npm run dev`, which rebuilds,
@@ -274,7 +272,7 @@ runs tests, and refreshes a browser window with coverage metrics every time I
 save a `.js` file.  If you don't want to run the fuzz tests every time, set
 a `NO_GARBAGE` environment variable:
 
-```
+```bash
 env NO_GARBAGE=1 npm run dev
 ```
 

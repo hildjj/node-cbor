@@ -53,7 +53,7 @@ function swapEndian(ab, size, byteOffset, byteLength) {
   }[size];
 
   const end = byteOffset + byteLength;
-  for (let offset = byteOffset; offset < end; offset += size) {
+  for (let offset = byteOffset; offset + size <= end; offset += size) {
     setter.call(dv, offset, getter.call(dv, offset, true));
   }
 }
@@ -241,11 +241,15 @@ function toTypedArray(val, tagged) {
   const float = (tag & 0b00010000) >> 4;
   const sz = 2 ** (float + (tag & 0b00000011));
 
-  if ((!little !== utils.isBigEndian()) && (sz > 1)) {
-    swapEndian(val.buffer, sz, val.byteOffset, val.byteLength);
+  if (val.byteLength % sz) {
+    throw new Error(`Invalid TypedArray length ${val.byteLength} must be multiple of ${sz}`);
   }
 
   const ab = val.buffer.slice(val.byteOffset, val.byteOffset + val.byteLength);
+  if ((!little !== utils.isBigEndian()) && (sz > 1)) {
+    swapEndian(ab, sz, 0, ab.byteLength);
+  }
+
   return new TypedClass(ab);
 }
 

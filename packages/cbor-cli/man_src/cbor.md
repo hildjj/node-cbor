@@ -4,7 +4,7 @@ cbor(1) -- Batteries-included CBOR Read, Edit, Print Loop
 SYNOPSIS
 --------
 
-```
+```bash
 # cbor
 cbor [VERSION] (javascript output from typing 0x00)
 cbor> ...

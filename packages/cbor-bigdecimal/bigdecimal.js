@@ -1,6 +1,6 @@
 'use strict';
 
-const BigNumber = require("bignumber.js")
+const BigNumber = require('bignumber.js');
 let cbor = null;
 
 const MAXINT = new BigNumber('0x20000000000000');

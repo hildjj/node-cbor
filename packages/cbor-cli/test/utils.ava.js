@@ -38,7 +38,8 @@ test('HexStream', async t => {
 test('streamFilesNone', async t => {
   await utils.streamFiles([], () => null);
   await t.throwsAsync(() => utils.streamFiles(
-    [BAD_FILE], () => new utils.HexStream()
+    [BAD_FILE],
+    () => new utils.HexStream()
   ));
 });
 

@@ -4,7 +4,7 @@ cbor2json(1) -- convert CBOR wire protocol to JSON
 SYNOPSIS
 --------
 
-```
+```bash
 cbor2json test.cbor > test.json
 ```
 

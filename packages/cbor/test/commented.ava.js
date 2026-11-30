@@ -125,8 +125,10 @@ test('inputs', async t => {
       09            -- [29], 9
 0x981e000102030405060708090001020304050607080900010203040506070809
 `);
-  c = await cbor.comment('x\u001e012345678901234567890123456789',
-    {encoding: 'utf8'});
+  c = await cbor.comment(
+    'x\u001e012345678901234567890123456789',
+    {encoding: 'utf8'}
+  );
   t.is(c, `\
   78                -- String, length next 1 byte
     1e              -- String, length: 30

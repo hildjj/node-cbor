@@ -4,7 +4,7 @@ cbor2diag(1) -- convert CBOR wire protocol to diagnostic text
 SYNOPSIS
 --------
 
-```
+```bash
 cbor2diag test.cbor > test.txt
 ```
 

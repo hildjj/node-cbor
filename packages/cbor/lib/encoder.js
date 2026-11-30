@@ -5,7 +5,13 @@ const NoFilter = require('nofilter');
 const utils = require('./utils');
 const constants = require('./constants');
 const {
-  MT, NUMBYTES, SHIFT32, SIMPLE, SYMS, TAG, BI,
+  MT,
+  NUMBYTES,
+  SHIFT32,
+  SIMPLE,
+  SYMS,
+  TAG,
+  BI,
 } = constants;
 const {Buffer} = require('buffer');
 
