@@ -4,7 +4,7 @@ const Encoder = require('./encoder');
 const ObjectRecorder = require('./objectRecorder');
 const {Buffer} = require('buffer');
 
-/** @import {EncodingOptions, ObjectOptions} from ('./encoder') */
+/** @import {EncodingOptions, ObjectOptions} from './encoder' */
 
 /**
  * Implement value sharing.
