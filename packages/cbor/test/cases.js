@@ -1093,6 +1093,18 @@ exports.canonNums = [
   [4.1727979294137185e-8, 'fa33333866'],
   [0.000007636845111846924, 'fa37002000'],
 
+  // These are not exactly representable as half-precision floats, but their
+  // float32 rounding lands on a half-exact value, which used to make the
+  // canonical encoder silently change the value.  Correct canonical form is
+  // a double (RFC 8949 section 4.2.1, shortest form that preserves the value).
+  [1 + (2 ** -24), 'fb3ff0000010000000'],
+  [1 + (2 ** -25), 'fb3ff0000008000000'],
+  [2 + (2 ** -24), 'fb4000000008000000'],
+  [3 + (2 ** -24), 'fb4008000008000000'],
+  [4 + (2 ** -25), 'fb4010000002000000'],
+  [0.5 + (2 ** -25), 'fb3fe0000010000000'],
+  [1024 + (2 ** -14), 'fb4090000010000000'],
+
   [Infinity, 'f97c00'],
   [-Infinity, 'f9fc00'],
   [NaN, 'f97e00'],

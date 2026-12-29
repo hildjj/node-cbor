@@ -314,9 +314,17 @@ class Encoder extends stream.Transform {
 
       // which seems pretty much backwards to me.
       const b2 = Buffer.allocUnsafe(2);
-      if (utils.writeHalf(b2, obj)) {
-        // I have convinced myself that there are no cases where writeHalf
-        // will return true but `utils.parseHalf(b2) !== obj)`
+      if (
+        utils.writeHalf(b2, obj) &&
+        // The writeHalf conversion goes through a float32, whose ties-to-even
+        // rounding can land on a value that survives the half-precision
+        // exactness checks while no longer equaling the input (e.g.
+        // 1 + 2**-24).  Verify that the written bits read back as the same
+        // value; if not, this number is not half-precision exact, so fall
+        // through to the float32/double checks below.  RFC 8949 section
+        // 4.2.1: the shortest form that preserves the value.
+        utils.parseHalf(b2) === obj
+      ) {
         return this._pushUInt8(HALF) && this.push(b2);
       }
     }
